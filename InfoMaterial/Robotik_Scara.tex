@@ -1,0 +1,661 @@
+%!TeX root=../Informatik.tex
+
+\newpage
+
+\noindent
+\hspace*{-9mm}\includegraphics[width=7mm]{05_Robotik_Scara/Bilder/Lernziel.jpg} 
+Ziel des Kapitels  {\sl Roboter--Arm}:
+
+\vspace{2mm}
+
+\noindent
+\begin{minipage}{0.7\linewidth}
+\begin{itemize}
+\item Roboter--Arm mit eigenen Befehlen steuern 
+\item Aufbau von Mechanik erleben und verstehen
+\item kompetetiv  Aufgaben spielerisch lösen
+\item  Netzwerk--Fähigkeiten von Python erarbeiten
+\end{itemize}
+\end{minipage}
+\begin{minipage}{0.4\linewidth}
+\vspace*{-10mm}
+\includegraphics[width=1.2\linewidth]{05_Robotik_Scara/Bilder/Scara_3D_Render.png}
+\end{minipage}
+
+\noindent
+Hier mit schwachen Motoren dürfen wir Fehler machen. Mit Robotik die 1$\,$kg anheben kann, wäre zu schnell ein Loch im Tisch oder der Wand.
+
+
+
+\subsection{Robotik $\to$ Roboter-Arm}
+
+
+Wir hatten Robotik an den Beispielen der kleinen Elektro--Autos gesehen, konnten dort auf Eingaben reagieren, und Gegenstände in der
+realen Welt bewegen. Das macht Spass, aber: die Robotik geht weiter. Wir als Gesellschaft wollen hin zum {\sl universell} einsetzbaren Roboter: Einem Roboter
+der von der Spülmaschine ausräumen, bis zum Bad putzen alles kann.
+
+\subsubsection{Erwartungen an    Roboter  Assistent}
+
+Jeder von uns kennt Computer, weiss was wir damit alles machen können. Meint ihr,  Roboter könnten sich genauso rasant entwickeln?
+Meint ihr, die Bedienung von Robotern könnte genauso wie bei Computern vereinfacht werden, so dass jedes Grossi selbstverständlich 
+einen Roboter bedient, wie sie heute (per Smartphone / Computer) den Enkeln Fotos vom Garten schickt?
+
+Roboter entwickeln sich, werden heute in Industrie und Forschung eingesetzt. Aber sind noch nicht weit verbreitet.
+Welche Erwartungen hättet ihr an einen Roboter--Arm, damit ihr ihn im Alltag verwenden wolltet?
+
+\vspace{6mm}
+
+\marginpar{Erwartungen?}
+\begin{minipage}{0.45\linewidth}
+\begin{itemize}
+\item Arbeits--Volumen von: ...
+\item
+\item
+\end{itemize}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+\begin{itemize}
+\item
+\item
+\item  500$\,$g Anheben und bewegen
+\end{itemize}
+\end{minipage}
+
+
+\vspace{6mm}
+
+
+\noindent
+Das vor dem Hintergrund: Robotik (die Mechatronische Steuerung aufgrund von Sensordaten und Programm--Abläufen) ist teil des  Informatik--Unterricht. 
+Aber die Elektro--Autos, die alle diese Inhalte gut aufzeigen, werden nicht als Roboter wahrgenommen. Schüler-Kommentare sprachen von {\sl `das ist kein Roboter'}. 
+Schüler schaffen selten den transfer Schrit:
+Wenn wir eine Bewegung elektronisch steuern können, dann können wir alle Bewegungen elektronisch steuern.
+Deshalb hier eine robotische Steuerung eines Greifers. Was würdest du damit machen?
+
+\vspace{6mm}
+
+
+\marginpar{Anwendung?}
+\begin{minipage}{0.45\linewidth}
+\begin{itemize}
+\item
+\item
+\item
+\end{itemize}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+\begin{itemize}
+\item
+\item 3D Drucker leer räumen 
+\item Bad putzen
+\end{itemize}
+\end{minipage}
+
+
+\vspace{6mm}
+
+Damit wir hier weiter kommen, gehen wir grad technische Anwendungsfälle durch, gehen auf die Programmierung der Steuerung ein.
+
+\subsubsection{Big Picture}
+
+Wir wollen bessere Bedienbarkeit von Robotern erreichen. 
+Dazu müssen wir leider lernen, wie schlecht sie heute bedienbar sind. Dazu: technische Details. 
+
+\vspace*{-3mm}
+
+\paragraph{Info} Roboter--Arme existieren, die uns viele alltägliche Aufgaben abnehmen könnten. Diese können nicht benutzt werden,
+weil die Software zu kompliziert ist. Ihr: die nächste Generation   kann das hoffentlich lösen, und die Bedienung einfacher machen.
+
+\vspace{4mm}
+
+\noindent
+\begin{minipage}{0.6\linewidth}
+\task{Ansteuern} Unser (Simulierte) Roboter sind im Internet%
+%
+\footnotemark{}
+%
+{} $ $
+erreichbar unter \href{https://fluidncred.server.schooltech.ch}{\tt fluidncred.server.schooltech.ch}.
+Hier können wir beide Motoren (X und Z) mit Buttons oder Befehlen steuern.
+
+\vspace{2mm}
+
+
+\hspace{5mm} Bewegt den `Oberarm' um 10$^{\circ}$ und dann um 20$^{\circ}$ in die andere Richtung.
+
+\vspace{2mm}
+
+\hspace{5mm}
+Wir sehen: Wenn die ganze Klasse auf ein WebFrontend zugreifen will, schmeissen wir uns gegenseitig raus. 
+Bitte absprechen!
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}
+\vspace*{-4mm}
+\includegraphics[width=1.0\linewidth]{05_Robotik_Scara/Bilder/RobotControl.png}
+\end{minipage}
+
+\footnotetext{Falls der Roboter kein Netz findet,  spannt er ein eigenes Netzwerk auf. FluidNC mit dem Passwort: 12345678}
+
+\task{Lückentext} Roboter können wir z.B. per  
+%
+%
+\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.
+%
+%
+ansteuern. Dabei geben wir den einzelnen 
+%
+%
+\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.
+%
+%
+Befehle, wie sie sich bewegen sollen. 
+
+Die Bewegung der %
+%
+\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.
+%
+%
+und die Bewegung 
+%
+%
+\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.
+%
+%
+ist per Mechanik verbunden. Wir müssen hier (selber) überlegen, wie sich die 
+%
+%
+\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.\hspace{2mm}.
+%
+%
+bewegt.
+
+
+
+\vspace{3mm}
+
+\noindent
+\begin{minipage}{0.3\linewidth}
+ \hspace*{-20mm}
+\includegraphics[height=70mm]{05_Robotik_Scara/Bilder/GCode.pdf}
+\end{minipage}
+%
+%
+\begin{minipage}{0.7\linewidth}
+\task{G--Code} Button--Klicks können nur schwierig automatisiert werden. Damit wir später Python--Befehle senden können, 
+wollen wir alles Text-basiert los senden. Das können wir im Eingabe--Fenster machen, z.B. mit {\tt G1 x10  f3000} oder {\tt G1  X20  Z-20  F5400}. Und dann dem Send-Button. Probier's grad aus.
+
+\vspace{2mm}
+\task{Positionen I} gehe zur Position x=32.123 y=23.4 Wie wird mit dezimalstellen in den Gradzahlen umgegangen?
+
+\vspace{2mm}
+\task{Positionen II} gehe zur Position x=0$^\circ$ y=370$^\circ$. Wie wird mit Gradzahlen grösser als 360$^\circ$ umgegangen?
+
+\end{minipage}
+
+
+
+\vspace{4mm}
+
+
+
+
+\noindent
+\begin{minipage}{0.7\linewidth}
+\task{Speed} die Geschwindigkeit kann eingestellt werden, indem wir 
+GCode verwenden, und {\tt G1 x10 f3000} angeben. In der Maschinen--Steuerung 
+verwenden alle  ``Grad pro Minute'' oder mm pro Minute. Hier ist dieses {\tt f3000} dann 
+{3000} Grad pro Minute oder 50$^{\circ}/s$. Ja das ist komisch, aber nun... hier können wir z.B. auf 
+5400 gehen, das wären 90° in einer Sekunde. Es gibt immer  eine Beschleunigungs-Phase, und dann ein Teilstück bei der es mit 
+der Geschwindigkeit von 90° pro Sekunde sich bewegt, und dann 
+bremst es wieder ab.
+\end{minipage}
+\begin{minipage}{0.55\linewidth}
+\includegraphics[width=\linewidth]{05_Robotik_Scara/Bilder/Speed.pdf}
+\end{minipage}
+
+
+
+\vspace{15mm}
+
+
+\task{Vision\label{VisionGrossi}} Kannst Du dir eine einfache Bedienung vorstellen, die von jeder Grossi gerne gemacht wird?
+Wie sähe eine Kommunikation  aus, die die Koordinaten einfach beschreibt? 
+
+\newpage
+\subsubsection{Simulation und Koordinaten}  
+
+Falls zu viele Personen gleichzeitig auf den einen Roboter zugreifen, meldet sich die WebPage zum steuern nicht mehr. Dann können wir auf den 
+Simulator \href{sim.schooltech.ch}{sim.schooltech.ch} zugreifen.
+
+
+\includegraphics[width=\linewidth]{05_Robotik_Scara/Bilder/Simulation_Koordinaten.png}
+
+
+
+\task{Simulation $\to$ steuern} in der rechten unteren Ecke hat die Simulation den {\tt input} Button. Dort geht ein Fenster auf. Wähle hier
+den Winkel {\tt Z +10} um den Z--Motor 10$^\circ$ zu bewegen.
+
+\task{Simulation wechseln} Wähle beim Eingabe-Fenster und bei der simulierten Anzeige eine andere Simulation aus. Damit können wir 
+Überschneidungen mit Kollegen vermeiden. 
+
+\task{Simulation $\to$ Eingabe Üben}  Erzeuge in der Simulation einen neuen Punkt ({Button \tt Dot}) und fahre ihn mit dem Roboter an. 
+Verwende dazu die verschiedenen Eingaben.
+
+\task{Koordinaten  I (an der Simulation)} es werden hier Motor--Koordinaten (die Winkel) und Raum-Koordinaten (an den Achsen) angezeigt. Lese ab:
+Wo befindet sich die Spitze, wenn der Roboter auf xMotor = +30  zMotor = -30 ist?
+
+\task{Koordinaten II} welche Motor-Koordinaten (Winkel) muss ich einstellen, um x = 150;  y = 150 zu erreichen? Kann ich das auch ausrechnen? 
+
+\task{Koordinaten III} Welche Koordniaten sind alle erreichbar? Wie hängt das mit $r = \sqrt{x^2 + y^2}$ zusammen?
+
+\subsubsection{Bewegung der Spitze / der Hand (15min)}
+
+Wir können die Motoren (Simulation)   
+steuern, aber uns interessiert die Hand. Hier am simulierten Roboter wollen wir das vordere Loch hin und her bewegen. Nicht mehr zhufällig 
+bewegen, sondern bewusst entscheiden wo die Hand hin fahren soll.
+
+\task{Bewegungen} Benennen wir die Bewegungen: Ganz Ausgestreckt, sei die Motor--Position 0 / 0. 
+Also der {\tt x}--Motor auf 0$^\circ$ und der {\tt z}--Motor auf 0$^\circ$. Steuer den Motor in die `grüne' Position.
+
+
+\noindent
+\includegraphics[width=1.0\linewidth]{05_Robotik_Scara/Bilder/Aufsicht.pdf}
+\label{ScaraMitKoorinatenSystem}
+
+\paragraph{Koordinaten--System} können wir so legen, dass die $x$ Achse in die ausgestreckte Richtung geht, und die $y$ Achse nach oben. Achtung: die Achsen
+$x$ und $y$ haben nichts mit den Motoren-Positionen {\tt x} und  {\tt z} zu tun.
+
+\task{Winkel} Welchen Abstand $r$ und welchen Winkel $\varphi$ hat der Punkt der Hand, wenn der Unterarm um 90° angewinkelt ist? (hier grün gezeichnet).
+
+\task{Winkel auf $x$--Achse} welchen Motor--Winkel {\tt x}, {\tt z} muss ich einstellen, um  den roten Punkt ($x$, $y$) = (208.6$\,$mm, 0.0$\,$mm) zu erreichen? {\bf b)} gibt es 
+auch andere Winkel, mit denen ich diesen Punkt erreichen kann?
+
+
+\task{Winkel auf $x$--Achse} nachdem du es berechnet hast, stelle die Winkel auf der Hardware ein, und 
+schaue nach, ob es auf der $x$--Achse liegt.
+
+\vspace{10mm}
+
+
+\task{Eingabeformen} Wenn wir die Koordinaten als XY behandeln können, dann haben wir eine Chance 
+etwas sinnvollere Eingabeformen zu finden. Denn die Motor-Stellungen können wir einem Nutzer sicher nicht zumuten.
+Damit wieder zurück zu  Task \ref{VisionGrossi}: Wie können wir mit den Raum-Koordinaten bessere Eingabeformen finden?
+
+\vspace{20mm}
+$\bullet$ Joystick-Eingabe (finde und bewerte Vor- und Nachteile)
+
+
+\vspace{20mm}
+$\bullet$ Tastatur-Eingabe (finde und bewerte Vor- und Nachteile)
+
+
+\vspace{20mm}
+$\bullet$ Bilderkennung und Aktionen-Auswahl (bewerte Vor- und Nachteile)
+
+
+
+\vspace{20mm}
+$\bullet$ Andere Eingabeform (finde und bewerte Vor- und Nachteile)
+
+
+
+\newpage
+
+\task{Aufbau}  (pro Tisch--Reihe einen) nehmt euch  die Bauteile, die es braucht, um den Roboter aufzubauen. Schraubt ihn zusammen.
+
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{05_Robotik_Scara/Bilder/Scara_Zusammenbau_12345.png}
+\end{center}
+
+\noindent Bei mir funktioniert der Zusammenbau gemäss den folgenden Schritte relativ gut: 1:  Unterarm--Zahnrad durch schieben. 2: Oberarm einklicken, so dass das Zahnrad am Motor
+einhakt. 3: Riemenscheibe drauf schrauben. So fest ziehen, dass die Scheibe sich nicht später unbeabsichtigt löst%
+%
+\footnote{Die Rotations--Bewegung würde das Gewinde öffnen. Deshalb muss eventuell eine Sicherungs--Schraube verwendet werden. Oder fest genug anziehen.}.
+%
+{}  
+4: Riemen über die Riemenscheibe legen und Unterarm  einhaken, so dass der Riemen danach gespannt ist. 
+5: Gegen--Mutter anschrauben.
+
+\task{Ansteuern} vom selbst aufgebauten Roboter. Ein Teil der Web--Adresse ist drauf geschrieben,
+\href{https://fluidncblue.server.schooltech.ch}{fluidncblue.server.schooltech.ch}  und jeder
+kann den rest der Adresse selbst ergänzen.
+
+\vspace{3mm}
+
+\noindent
+\begin{minipage}{0.64\linewidth}
+\task{Genauigkeit} überprüfe mit einer Mess-Uhr, wie genau der Roboter ist. Erstens die Wiederholbarkeit einer angesteuerten Position, zweitens die
+Auflösung der Positionen. Denn die Motoren haben eine gewisse Ungenauigkeit, die Zahnräder sind nicht ganz exakt. Trotzdem sollte 
+der Roboter auf 0.05$\,$mm genau sein.
+
+\vspace{2mm}
+\hspace{5mm} Bei mir funktioniert es nur, wenn ich den Roboter mit einer Zwinge am Tisch fixiere.
+
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}
+\includegraphics[angle=90, width=\linewidth]{05_Robotik_Scara/Bilder/MessUhr.jpg}
+\end{minipage}
+
+
+\task{Torwand} Lege einen Ball auf $x = 12\,$cm und $y = 0\,$cm. Versuche, den Ball möglichst gerade entlang der $x$ Achse zu `kicken'.
+
+\newpage
+\subsubsection{G--Code}
+
+
+Mit Maus--Klicks können wir je einen Motor bewegen. Wenn wir gleichzeitig mehrere Motoren bewegen wollen, brauchen wir Befehle. Die Web--Oberfläche FluidNC hat dafür sogar ein Eingabe--Fenster:
+
+\noindent
+\begin{minipage}{0.35\linewidth}
+\lstset{language=XML}
+\begin{lstlisting}
+G1 x10 z20 f3000    
+\end{lstlisting}
+
+\vspace{3mm}
+Der  Befehl {\tt G1} {\sl Gehe Zu}, dann die {\tt x} und {\tt z} Motor--Winkel, und 
+dann die Feed--Rate 3000$\,\rm\frac{{^\circ}}{min}$
+\end{minipage}\hfill
+\begin{minipage}{0.6\linewidth}
+\includegraphics[width=\linewidth]{05_Robotik_Scara/Bilder/FluidNC_GCode.jpg}
+\end{minipage}
+
+\noindent
+Damit können wir kombinierte  {\tt x} und {\tt z } Bewegungen  laufen lassen. 
+
+\task{Bewegung} Fahre zur Position (0, 0) und dann zur Position 90, {\tt z } = 180.   Eingabe--Vereinfachung: mit der Pfeiltaste $\uparrow$ kann der letzte eingegebene Befehl wiederhergestellt werden.
+
+\task{Torwand} führe den Kick entlang der $x$ Achse mit {\tt G1} Befehlen aus. Variiere die Geschwindigkeit.
+
+\vspace{2mm}
+
+\hfill
+\includegraphics[height=0.3\linewidth]{05_Robotik_Scara/Bilder/Tischfussball_A.jpg}
+\includegraphics[height=0.3\linewidth]{05_Robotik_Scara/Bilder/Tischfussball_B.jpg}
+
+
+\task{Geschwindigkeit} kann mit {\tt f7000} natürlich erhöht werden. Der Roboter hat einen Maximal--Wert. Es kann sein, dass dieser Maximal--Wert dann
+die Feed--Rate nicht akzeptiert.  
+
+Wenn die Motoren nicht mehr so schnell können, fangen sie an zu stottern, und die Bewegung wird unzuverlässig. Eventuell bewegt sich noch der eine Motor, 
+und der andere bleibt hängen. Teste es aus, mit der Bewegung von 0, 0 zu {\tt x} = 90, {\tt z} = 190 {\tt f19000}.
+
+
+
+\paragraph{Info} Die Geschwindigkeiten hängen von verschiedenen Einstellungen und Reibungen des Getriebes ab.  Die Spannung 
+des Netzteiles spielt auch eine Rolle. Der Roboter `verlangt'   12$\,$V vom Netzteil. Aber einige Netzteile liefern nur $5\,$V.
+Dann hat der Motor weit weniger Leistung und bleibt schneller hängen.
+
+\task{Genauigkeit} Wie viele $\mu$m bewegt sich das Handgelenk, wenn der {\tt z}--Motor um 0.1° gedreht wird? Jetzt kannst du genaue Werte eingeben, dann können
+wir auch 0.04° testen. Eventuell bleiben so kleine Werte halt im Wackeln des Motors versteckt.
+
+\task{Traglast} wir haben bisher die Bewegung ohne `Hand' und ohne Greifer durchgeführt. Lege ein oder zwei Stifte auf den ausgestreckten Arm,
+um die Stabilität zu testen.  Wie viel Gramm kann der Arm tragen, ohne zu kippen?
+
+ Überlege dir (mithilfe der Hebelgesetze) wie schwer ein Roboter sein müsste, der am 
+ausgestreckten 30$\,$cm Arm 1$\,$kg tragen sollte. Überlege dir, welche Rolle die Geometrie 
+die Bodenplatte des Roboters spielt.
+
+\vspace{40mm}
+
+\task{Leistung \& Beschleunigung} Welche Kraft ist nötig, um einen 50$\,$g Stift innert
+2$\,$cm auf 20$\,\rm\frac{cm}{s} = 0.20\frac m s$ zu beschleunigen?  
+
+\vspace{20mm}
+\hfill  $F = m\cdot a = ... = ...$
+
+\noindent
+Mit der Kraft und dem Weg können wir die Arbeit $W=  F\cdot s$ bestimmen, und wir haben
+auch die Zeit $t$, womit wir die Motor-Leistung $P = \frac W t$ berechnen können. Wenn wir 
+eine bestimmte Motor-Leistung haben, können wir im Umkehrschluss die maximale beschleunigung
+berechnen.
+
+\newpage
+
+\subsubsection{Python Code Sender}
+
+Wir haben G--Code, und wollen das jetzt von unserem Laptop aus an den Roboter senden. Da ist es praktisch, dass Python alle 
+Techniken beherrscht: Wir können normal auf's 
+WLan zugreifen. 
+
+Genauso wie wir die Informatik mit einem {\tt Turtle} Programm gestartet haben, wollen wir alles, was zum Roboter gehört, in einer
+{\tt from Robot import *} Klasse verpacken. Wir wollen uns nicht im die Kommunikation kümmern.  Aber: Den Roboter gibt es noch nicht
+allgemein in Python, hier müssen wir unsere {\tt Robot.py} Datei selber installieren. 
+
+\task{Robot.py kopieren} Um mit dem Roboter in Python genauso zu arbeiten wie mit Python,  kopieren wir uns die {\tt Robot.py} von 
+
+\vspace{2mm}
+
+\href{https://github.com/ChKendel/Robot_2Motor_Scara/tree/main/Sender}{\tt https://github.com/ChKendel/Robot\_2Motor\_Scara/tree/main/Sender} 
+
+\vspace{2mm}
+
+\noindent
+in unser Arbeits-Verzeichnis.
+
+\noindent
+\hspace*{-0.025\linewidth}
+\includegraphics[width=1.05\linewidth]{05_Robotik_Scara/Bilder/Arbeitsverzeichnis.png}
+
+
+\vspace{-6mm}
+
+\task{Python Sender} Wir stellen am Roboter   {\tt fluidnc.local}  den Motor auf {\sl x=20 und z=-35} ein. .
+Verwende die  eigenen Klasse {\tt Robot.py} im Arbeits-Verzeichnis mit dem hier angegebenen Beispiel code. 
+
+
+\begin{minipage}{0.8\linewidth}
+\lstset{language=XML}
+\begin{lstlisting}
+from Robot import *
+
+r = Robot("fluidnc.local", 80)
+
+r.gotoMotorXZ(20, -35)
+
+
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+Beachte: Wir verwenden  Netzwerk--Zugriffe, gestartet mit {\tt Robot}.
+
+\task{Python Sender} Sende dann die Motor--Positionen {\tt x40} und {\tt z40}.
+
+
+
+\paragraph{Info: Klassen} Hier rufen wir die Klasse {\tt Robot} auf. Das ist technisch nichts anderes, als damals der Aufruf von {\tt Turtle}. Alle Funktionen können dann
+über den Speicherbereich {\tt robot}  erreicht werden.
+
+
+\begin{minipage}{0.8\linewidth}
+\lstset{language=XML}
+\begin{lstlisting}
+from Robot import *
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+Dazu muss natürlich die Datei {\tt Robot.py} für das Python sichtbar sein. Da es keine Normale Python-Erweiterung
+ist, müssen wir manuell die {\tt Robot.py} ins Arbeitsverzeichnis kopieren: dort hin, wo unsere Programm--Datei rum liegt.
+
+\task{Warten} Schicke zwei Befehle los. Erst auf $x = 30, z=40$ dann $x=0, z=0$. Lass das Programm dazwischen 1$\,$s warten. Schau' im Netz, wie du {\tt time} verwenden kannst, um Python warten zu lassen.
+
+
+
+\task{Code Lesen} Was steht in der Klasse {\tt Robot.py} drinnen? Erkläre zwei der Funktionen (hier schriftlich) in eigenen Worten, so dass Kollegen den Text verstehen.
+
+\vspace{20mm}
+
+\task{Anderen Roboter} Verwende statt den {\tt fluidnc.local} den simulierten Roboter {\tt r = Robot("sim.schooltech.ch", 80, robotNr = 4)}.
+Dieser simulierte Roboter kann auf {\tt https://sim.schooltech.ch} angeschaut werden. Beachte, dass hier noch die RoboterNr eingestellt werden muss.
+
+
+
+\pagebreak
+
+\vspace*{-30mm}
+
+\noindent
+\includegraphics[width=\linewidth]{05_Robotik_Scara/Bilder/Simulation_Koordinaten.png}
+
+\task{Hin--Her} schreibe ein Python Programm, das auf {\tt G1 x36 z19 f4000} geht, und dann zu {\tt G1 x0 z0 f3500} zurück läuft.
+
+\task{Simulation} Teste das Python Programm, indem du auf den simulierten Roboter zugreifst. Hier werden nicht nur die Motor--Koordinaten, sondern auch Karthesische Koordniaten
+gut sichtbar.
+
+\task{Tastatur--Eingabe} Der Verbindungs--Aufbau zwischen Python und dem Web Frontend geht ca. 2$\,$s. Das ist zu lange als das man damit eine präzise 
+Tastatur--Steuerung bauen könnte. Deshalb die Idee: Einmal die Verbindung aufbauen, und dann auf eine Tastatur--Eingabe warten:
+
+
+\vspace{2mm}
+
+\begin{minipage}{0.8\linewidth}
+\lstset{language=XML}
+\begin{lstlisting}[firstnumber=11] 
+   while True:
+        # Wait for key press
+        if keyboard.is_pressed('a'):
+          r.CoordX += 1
+          r.gotoCoordXY()
+          time.sleep(0.006)
+\end{lstlisting}
+\end{minipage}
+
+\vspace{2mm}
+
+
+\noindent
+Eventuell muss dazu noch {\tt pip install keyboard} installiert werden.
+
+\vspace{3mm}
+
+
+ \task{Tastatur--Steuerung} mit a,s für grösseren und kleineren {\tt x} Motor--Winkel, sowie q,w für grösseren und kleineren {\tt z} Motor--Winkel. 
+
+
+\vspace{3mm}
+
+
+
+\noindent
+\begin{minipage}{0.8\linewidth}
+
+\task{Tastatur--Steuerung JKL} die  Buchstaben JKL und I können  als Cursor verwendet werden. Was wäre nötig, um damit 
+Links-Rechts-Bewegungen zu machen? 
+
+\vspace{3mm}
+Ich bevorzuge einen Cursor auf der Tastatur (statt im Pfeil--Block) denn so kann ich mir weitere Funktionen oder ein Macro  auf {\tt u} oder {\tt o} legen.
+\end{minipage}\hspace{3mm}
+\begin{minipage}{0.4\linewidth}
+\includegraphics[width=\linewidth]{05_Robotik_Scara/Bilder/Tastatur_JKL.pdf}
+\end{minipage}
+
+
+\task{Eingabeformen}  Welche Steuerungen würdet ihr bevorzugen? Stift--Eingabe? Joystick?  Handy-mit-Lagesensor?
+ Vorschläge:
+%
+%
+
+\vspace{2mm}
+
+\begin{itemize}
+\item
+\item
+\end{itemize}
+
+\vspace{1mm}
+\noindent
+Ihr kennt Python. Wie können wir diese  Eingabeform  programmieren?
+
+\vspace{1mm}
+
+\noindent
+\begin{minipage}{0.7\linewidth}
+
+\task{Koordinaten\label{TaskKoordinaten}} Auf Seite  \pageref{ScaraMitKoorinatenSystem} hatten wir gesehen, dass wir karthesische Koordinaten verwenden können. 
+Klar, ($x_0$, $y_0$) Koordinaten sind viel einfacher einzugeben, also Motor-Winkel {\tt x} und {\tt z}. Wie die zusammen hängen? Relativ einfach über
+Winkel--Funktionen $\sin(..)$, $\cos(...)$ und so. Das behandelt jeder Kantischüler in der Mathematik.
+
+\vspace{2mm}
+\hspace{5mm}
+Finde hier in der Skizze die rechtwinkligen Dreiecke, mit denen wir die Motor--Winkel {\tt x} und {\tt z} bestimmen können.
+
+\end{minipage}
+%
+\hfill
+\begin{minipage}{0.26\linewidth}
+\vspace*{-22mm}
+\includegraphics[width=1.7\linewidth]{05_Robotik_Scara/Bilder/Scara_Winkel.pdf}                                                         
+\end{minipage}
+
+\task{Robot -- Quellcode} lese den Python Code der {\tt Robot.py} und schaue gemeinsam mit dem Sitznachbarn die {\tt gotoCoordXY} Funktion an. 
+Beschreibe in eigenen  Worten:
+
+\vspace{2mm}
+
+Der Ellenbogen--Winkel wird ausgerechnet indem ...
+
+\vspace{10mm}
+
+Der MotorWinkel {\tt x} wird ausgerechnet indem ...
+
+\vspace{10mm}
+
+
+\paragraph{Info} Mit der {\tt Robot.py} haben wir die Möglichkeiten, im karthesischen $x$, $y$--Koordinaten-System zu sein, und den Roboter an
+die entsprechende Position hin schicken zu können.
+
+\task{Verwende \tt Robot.py} um ein Viereck in die Luft zeichnen zu lassen: $(100,0) \to (120, 0) \to (120,40) \to (100, 40) \to (100, 0)$. 
+
+\task{Steuerung} Schreibe ein Programm, das mit i,k die `Hand'  in $y$ Richtung bewegt, und mit j,l in $x$ Richtung. Damit können wir mit 
+der Tastatur den Roboter ziemlich genau steuern.
+
+
+
+\task{Kicker} Schreibe ein Programm, das zwei Bälle von zwei verschiedenen Positionen gerade (entlang der $x$ Richtung) los kickt. 
+
+
+
+\vspace{1mm}
+
+\paragraph{Ausblick} dieser Roboter soll uns trainieren, mit Winkeln und Hebel--Kräften umgehen zu können. Natürlich braucht es wesentlich mehr Traglast (1$\,$kg oder so) und
+mehr Reichweite (der menschliche Arm kommt ca. 50$\,$cm weit). Solche Robotik gibt es in der Industrie. Solche Robotik wird auch im Haushalt kommen. Aber: Die Gefahren 
+von falscher Handhabung sind zu gross. Es gibt zu schnell Löcher in Wänden oder zerschlagene Tische. Hier muss sich die Bedienung wesentlich verbessern.
+
+\task{Stift Plotter} Steuer die Bewegungen, um mit einem Stift (an der Roboter--Spitze) eine Figur zu zeichnen. 
+Verwende die Bewegung mit den verschiedenen Koordinaten--Systemen von  Task \ref{TaskKoordinaten}
+um gerade Striche zu zeichnen.
+
+
+
+\vspace{1mm}
+
+\hfill
+\includegraphics[height=0.3\linewidth]{05_Robotik_Scara/Bilder/Zeichnen_C.jpg}
+\includegraphics[height=0.3\linewidth]{05_Robotik_Scara/Bilder/Zeichnen_A.jpg}
+
+
+\vspace{1mm}
+
+\task{Anwendungen} Mit dem neuen Wissen zu mechanischen Bewegungen: Welche Anwendungen, welche Situationen, welche Szenarien siehst du, in denen
+Robotik (bei passender Bedienerfreundlichkeit) sinnvoll wären?
+
+\begin{itemize}
+\item
+\item
+\end{itemize}
+
+\vspace{2mm}
+
+\vfill
+\paragraph{FluidNC} Die Hardware des Roboters basiert auf einem ESP32. Dieser steuert  über TMC 2209 Motor-Treiber den Stromfluss zu den Nema14 Stepper Motoren. Auf dem 
+Controller ist der die FluidNC Software installiert. FluidNC hat eine grosse Community, die das weiter entwickelt.
+
+
+Wenn euer Python Programm irgend einen GCode produzieren kann, dann kann der  von vielen anderen Robotern übernommen werden. 
+Wenn Deine Idee eine Benutzer--Eingabe 
+erkennt und daraus GCode erzeugt, kann das in Zukunft verwendet werden.
+
+\pagebreak

@@ -1,16 +1,28 @@
 Copyright Christoph Kendel.
 
-This source describes Open Hardware and is licensed under the CERN-OHLW v2
-You may redistribute and modify this documentation and make products
-using it under the terms of the CERN-OHL-W v2 (https:/cern.ch/cern-ohl).
-This documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED
-WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY
-AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-W v2
-for applicable conditions.
+hardwareScara is Open Hardware. Different parts are under different
+licences; the full texts are in the folder LICENSES/.
 
-Source location: https://github.com/ChKendel/Robot_2Motor_Scara
+| What                                   | Licence                  | Folder                     |
+|----------------------------------------|--------------------------|----------------------------|
+| Mechanical design: Fusion, STL, 3MF    | CERN-OHL-W-2.0           | mechanics/                 |
+| FluidNC configuration of the Scara     | GPL-3.0-or-later         | firmware/                  |
+| Scripts and older software             | GPL-3.0-or-later         | legacy/                    |
+| Documentation, drawings, photos        | CC-BY-4.0                | README*, doc/, InfoMaterial/ |
+
+The controller board is a separate project, hardware3Driver
+(CERN-OHL-W-2.0). The firmware is the unmodified FluidNC
+(https://github.com/bdring/FluidNC, GPL-3.0).
+
+Hardware: you may redistribute and modify this source and make products
+using it under the terms of the CERN-OHL-W v2 (https://cern.ch/cern-ohl).
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+PARTICULAR PURPOSE. Please see the CERN-OHL-W v2 for applicable
+conditions.
+
+Source location: https://github.com/ChKendel/hardwareScara
 
 As per CERN-OHL-W v2 section 4.1, should You produce hardware based on
 these sources, You must maintain the Source Location visible on the
-external case of the robot or other product you make using
-this documentation.
+external case of the robot or other product you make using this source.
