@@ -70,7 +70,7 @@ offen).
 | P02 | Zahnriemen HTD 5M, geschlossen, 450-5M (90 Z), 10 mm breit | 1 | am Gerät bestätigt |
 | P03 | Rillenkugellager 6704-2RS, 20 × 27 × 4 | 4 | 2 Ellbogen, 1 Oberarm, 1 Zahnradwelle/Sockel |
 | P05 | Rillenkugellager 6810-2RS, 50 × 65 × 7 | 1 | Oberarm im Sockel |
-| P06 | Zylinderkopfschraube M3 × 6 (ISO 4762) | 8 | Motoren an den Sockel, 4 je Motor |
+| P06 | Senkkopfschraube M3 × 6, Innensechskant (ISO 10642) | 4 | Motoren an den Sockel, 2 je Motor |
 | P07 | Controller-Board hardware3Driver | 1 | eigenes Projekt, siehe unten |
 | P08 | Motorkabel | 2 | 12 cm, Molex PicoBlade 1.25 mm auf 4-polig 1.5 mm, fertig konfektioniert, siehe hardware3Driver doc/02 |
 | P09 | USB-C-PD-Triggerboard, fest 12 V | 1 | 20-V-Variante geht ebenfalls |

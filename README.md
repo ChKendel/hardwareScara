@@ -68,7 +68,7 @@ holds the notes, sources and prices (most prices still open).
 | P02 | Timing belt HTD 5M, closed, 450-5M (90 T), 10 mm wide | 1 | confirmed on the arm |
 | P03 | Ball bearing 6704-2RS, 20 × 27 × 4 | 4 | 2 elbow, 1 upper arm, 1 gear shaft/base |
 | P05 | Ball bearing 6810-2RS, 50 × 65 × 7 | 1 | upper arm in the base |
-| P06 | Socket head cap screw M3 × 6 (ISO 4762) | 8 | motors to the base, 4 per motor |
+| P06 | Flat head countersunk screw M3 × 6, hex socket (ISO 10642) | 4 | motors to the base, 2 per motor |
 | P07 | Controller board hardware3Driver | 1 | separate project, see below |
 | P08 | Motor cable | 2 | 12 cm, Molex PicoBlade 1.25 mm to 4-pin 1.5 mm, ready-made, see hardware3Driver doc/02 |
 | P09 | USB-C PD trigger board, fixed 12 V | 1 | 20 V variant works too |

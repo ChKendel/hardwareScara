@@ -11,13 +11,15 @@ class; its purpose is to show how simply the parts fit together. Part numbers
 
 ## Part A: preparing the base (once)
 
-Needed: base S01, 2 motors P01 with motor cables P08, 8 screws M3 × 6 P06,
+Needed: base S01, 2 motors P01 with motor cables P08, 4 countersunk screws
+M3 × 6 P06,
 controller board hardware3Driver P07, USB-C PD trigger board 12 V P09,
 two-core wire P11, base cover S07, soldering iron, hot glue, 2 mm hex key.
 
 1. Plug a motor cable into each motor and feed the cables through the
    base.
-2. Screw the motors to the base, 4 × M3 × 6 per motor. Do not use longer
+2. Screw the motors to the base, 2 countersunk screws M3 × 6 per motor
+   (ISO 10642, hex socket). Do not use longer
    screws: the pancake motor's threads are only 3–4 mm deep.
 3. Solder the two wires (plus, minus) to the output of the USB-C PD trigger
    board.

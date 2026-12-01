@@ -12,13 +12,15 @@ beziehen sich auf [`../bom/bom.csv`](../bom/bom.csv).
 
 ## Teil A: Sockel vorbereiten (einmalig)
 
-Benötigt: Sockel S01, 2 Motoren P01 mit Motorkabeln P08, 8 Schrauben M3 × 6
-P06, Controller-Board hardware3Driver P07, USB-C-PD-Triggerboard 12 V P09,
+Benötigt: Sockel S01, 2 Motoren P01 mit Motorkabeln P08, 4 Senkkopfschrauben
+M3 × 6 P06, Controller-Board hardware3Driver P07, USB-C-PD-Triggerboard 12 V
+P09,
 2-adrige Litze P11, Deckel S07, Lötkolben, Heissleim, Inbusschlüssel 2 mm.
 
 1. Je ein Motorkabel an die Motoren stecken und die Kabel durch den Sockel
    einfädeln.
-2. Motoren festschrauben, 4 × M3 × 6 je Motor. Keine längeren Schrauben:
+2. Motoren festschrauben, 2 Senkkopfschrauben M3 × 6 je Motor (ISO 10642,
+   Innensechskant). Keine längeren Schrauben:
    das Gewinde im Pancake-Motor ist nur 3–4 mm tief.
 3. Die zwei Litzen (plus, minus) an den Ausgang des USB-C-PD-Triggerboards
    löten.
