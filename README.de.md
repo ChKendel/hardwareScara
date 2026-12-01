@@ -76,7 +76,7 @@ offen).
 | P09 | USB-C-PD-Triggerboard, fest 12 V | 1 | 20-V-Variante geht ebenfalls |
 | P10 | USB-C-Netzteil mit Power Delivery (Laptop-Netzteil) | 1 | 12 V × 3 A genügt |
 | P11 | Litze 2-adrig, rot/schwarz, kurz | 1 | Triggerboard zum Controller-Board, gelötet |
-| P12 | Gewindestift (Madenschraube) M3, Innensechskant (ISO 4026) | 1 | sichert die Riemenscheibe auf der Zahnradwelle; Länge [?] |
+| P12 | Gewindestift (Madenschraube) M3, Innensechskant (ISO 4026) | 1 | sichert die Riemenscheibe auf der Zahnradwelle; Länge unkritisch, z. B. M3 × 12; eine beliebige längere M3-Schraube geht auch |
 
 Druckteile aus PLA, typisch 0.15 mm Schichthöhe und 15 % Füllung.
 

@@ -77,8 +77,9 @@ bearings (P03, P05) are already pressed into the parts.
 2. **Upper arm.** Set the upper arm onto the base and click it in so that the
    gear engages the motor pinion.
 3. **Pulley.** Screw the pulley onto the gear shaft. Tighten it well: the
-   rotation can loosen the thread later. An M3 set screw (P12) secures the
-   pulley on the shaft; for first trials it works without.
+   rotation can loosen the thread later. An M3 set screw (P12) or any longer
+   M3 screw, e.g. M3 × 12, secures the pulley on the shaft; for first trials
+   it works without.
 4. **Belt and forearm.** Lay the belt over the pulley and hook the forearm in
    so that the belt is tensioned afterwards. Place the belt so that **Z = 0
    puts the forearm in line with the upper arm** (home position "stretched

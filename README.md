@@ -74,7 +74,7 @@ holds the notes, sources and prices (most prices still open).
 | P09 | USB-C PD trigger board, fixed 12 V | 1 | 20 V variant works too |
 | P10 | USB-C power supply with Power Delivery (laptop charger) | 1 | 12 V × 3 A is enough |
 | P11 | Two-core wire, red/black, short | 1 | trigger board to controller board, soldered |
-| P12 | Set screw M3, hex socket (ISO 4026) | 1 | secures the pulley on the gear shaft; length [?] |
+| P12 | Set screw M3, hex socket (ISO 4026) | 1 | secures the pulley on the gear shaft; length not critical, e.g. M3 × 12; any longer M3 screw works |
 
 Printed parts are PLA, typically 0.15 mm layer height and 15 % infill.
 

@@ -80,8 +80,9 @@ in den Teilen.
    Zahnrad am Ritzel des Motors einhakt.
 3. **Riemenscheibe.** Die Riemenscheibe auf die Zahnradwelle schrauben. Fest
    anziehen: Die Drehbewegung kann das Gewinde später öffnen. Eine
-   Madenschraube M3 (P12) sichert die Scheibe auf der Welle; für erste
-   Versuche geht es auch ohne.
+   Madenschraube M3 (P12) oder eine beliebige längere M3-Schraube, z. B.
+   M3 × 12, sichert die Scheibe auf der Welle; für erste Versuche geht es
+   auch ohne.
 4. **Riemen und Unterarm.** Den Riemen über die Riemenscheibe legen und den
    Unterarm so einhaken, dass der Riemen danach gespannt ist. Riemen so
    auflegen, dass **Z = 0 den Unterarm in Verlängerung des Oberarms stellt**
