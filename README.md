@@ -2,6 +2,8 @@
 
 *Deutsche Fassung: [README.de.md](README.de.md)*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749339.svg)](https://doi.org/10.5281/zenodo.24749339)
+
 ![The assembled Scara arm (green print): round base, upper arm, forearm with the toothed belt](doc/images/scara_arm.jpg)
 
 A small SCARA arm from the 3D printer with two joints and two stepper motors.
@@ -158,8 +160,9 @@ these sources.
 
 ## Citing
 
-A Zenodo DOI will be issued with the first release and added here. OSHWA
-certification is planned. Until then: "Kendel, C. (2026). hardwareScara:
-3D-printed two-motor SCARA arm for the classroom. Version 1.0.0.
-https://github.com/ChKendel/hardwareScara" (machine-readable:
-[`CITATION.cff`](CITATION.cff)).
+Kendel, C. (2026). *hardwareScara: 3D-printed two-motor SCARA arm for the
+classroom* (v1.0.0) [Physical object]. Zenodo. <https://doi.org/10.5281/zenodo.24749340>
+
+The DOI <https://doi.org/10.5281/zenodo.24749339> always resolves to the latest
+version. Machine-readable: [`CITATION.cff`](CITATION.cff) (GitHub "Cite this
+repository"). OSHWA certification is applied for.

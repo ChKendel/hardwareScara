@@ -11,6 +11,14 @@ version: 1.0.0
 date-released: 2026-12-02
 license: CERN-OHL-W-2.0
 repository-code: "https://github.com/ChKendel/hardwareScara"
+doi: 10.5281/zenodo.24749339
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24749339
+    description: "Concept DOI, all versions"
+  - type: doi
+    value: 10.5281/zenodo.24749340
+    description: "Version 1.0.0"
 abstract: >-
   Small SCARA arm from the 3D printer with two joints and two NEMA 14
   stepper motors, built as a trainer for the classroom: polar coordinates,

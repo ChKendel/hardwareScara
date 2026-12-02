@@ -6,7 +6,9 @@ and documentation share one version number; the Git tag of a version is
 
 ## v1.0.0 – 2026-12-02
 
-First release. The arm as built and used in class since 2025 (white and
+First release, archived on Zenodo: DOI [10.5281/zenodo.24749340](https://doi.org/10.5281/zenodo.24749340)
+(all versions: [10.5281/zenodo.24749339](https://doi.org/10.5281/zenodo.24749339)).
+The arm as built and used in class since 2025 (white and
 green kits), reorganised as an open-hardware project in November 2026.
 
 - Mechanics (`mechanics/`): Fusion 360 sources (`.f3z` assembly, `.f3d`
