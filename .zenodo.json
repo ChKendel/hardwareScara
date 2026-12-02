@@ -1,0 +1,33 @@
+{
+  "upload_type": "physicalobject",
+  "title": "hardwareScara: 3D-printed two-motor SCARA arm for the classroom",
+  "description": "<p>A small SCARA arm from the 3D printer with two joints and two NEMA 14 stepper motors, built as a trainer for the classroom: polar coordinates, two-dimensional motion, G-code and a first Python program. The arm draws with a fineliner, pushes a ball at a goal wall, and its repeatability can be measured with a dial gauge. The whole mechanism is six printed parts, two bearing sizes, one HTD 5M belt and two motors; reach 295 mm. It is controlled by one <a href=\"https://doi.org/10.5281/zenodo.24739404\">hardware3Driver</a> board (axes X and Z) running the unmodified FluidNC v4.0.0.</p><p>The archive contains the Fusion 360 sources, STL, 3MF and STEP files of the printed parts, the FluidNC configuration, the parts list and the assembly guide in English and German. Teaching material is part of the software project appRobotScara. Mechanical design CERN-OHL-W-2.0, documentation CC BY 4.0, configuration and scripts GPL-3.0-or-later. Source repository: <a href=\"https://github.com/ChKendel/hardwareScara\">github.com/ChKendel/hardwareScara</a>.</p>",
+  "creators": [
+    { "name": "Kendel, Christoph" }
+  ],
+  "license": "cern-ohl-w-2.0",
+  "keywords": [
+    "SCARA", "robot arm", "3D printing", "education", "polar coordinates",
+    "FluidNC", "stepper motor", "pen plotter", "open hardware", "CERN-OHL-W"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24739404",
+      "relation": "requires",
+      "resource_type": "physicalobject",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ChKendel/hardwareScara",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/bdring/FluidNC/releases/tag/v4.0.0",
+      "relation": "requires",
+      "resource_type": "software"
+    }
+  ],
+  "language": "eng",
+  "access_right": "open"
+}

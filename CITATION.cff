@@ -1,0 +1,39 @@
+# Citation metadata (Citation File Format 1.2.0). GitHub shows it under
+# "Cite this repository"; Zenodo reads it when a release is archived.
+cff-version: 1.2.0
+message: "If you use this arm or its design files, please cite it as below."
+type: dataset
+title: "hardwareScara: 3D-printed two-motor SCARA arm for the classroom"
+authors:
+  - family-names: Kendel
+    given-names: Christoph
+version: 1.0.0
+date-released: 2026-12-02
+license: CERN-OHL-W-2.0
+repository-code: "https://github.com/ChKendel/hardwareScara"
+abstract: >-
+  Small SCARA arm from the 3D printer with two joints and two NEMA 14
+  stepper motors, built as a trainer for the classroom: polar coordinates,
+  two-dimensional motion, G-code and a first Python program. Six printed
+  parts, two bearing sizes, one HTD 5M belt; reach 295 mm. Controlled by
+  one hardware3Driver board running the unmodified FluidNC v4.0.0. Fusion
+  360 sources, STL, 3MF and STEP of the printed parts, FluidNC
+  configuration, parts list and assembly guide in English and German.
+keywords:
+  - SCARA
+  - robot arm
+  - 3D printing
+  - education
+  - polar coordinates
+  - FluidNC
+  - stepper motor
+  - pen plotter
+  - open hardware
+  - CERN-OHL-W
+references:
+  - type: dataset
+    title: "hardware3Driver: ESP32 board with three TMC2209 stepper drivers for FluidNC"
+    authors:
+      - family-names: Kendel
+        given-names: Christoph
+    doi: 10.5281/zenodo.24739404

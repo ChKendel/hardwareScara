@@ -142,6 +142,7 @@ Unterricht): [`doc/assembly.de.md`](doc/assembly.de.md).
 | `doc/images/` | Fotos und Zeichnungen |
 | `legacy/` | ältere Software, siehe oben |
 | `LICENSES/` | Lizenztexte |
+| `CHANGELOG.md`, `CITATION.cff` | Versionen; Zitierdaten (GitHub «Cite this repository», Zenodo) |
 
 ## Lizenzen
 
@@ -162,5 +163,6 @@ wird, sichtbar bleiben.
 
 Mit dem ersten Release folgt eine Zenodo-DOI, die hier eingetragen wird. Eine
 OSHWA-Zertifizierung ist geplant. Bis dahin: «Kendel, C. (2026).
-hardwareScara: 3D-gedruckter SCARA-Arm mit zwei Motoren für den Unterricht.
-Repository, Version <tag>.»
+hardwareScara: 3D-printed two-motor SCARA arm for the classroom. Version
+1.0.0. https://github.com/ChKendel/hardwareScara» (maschinenlesbar:
+[`CITATION.cff`](CITATION.cff)).

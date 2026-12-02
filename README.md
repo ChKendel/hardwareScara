@@ -138,6 +138,7 @@ Step-by-step guide (preparing the base, assembly in class):
 | `doc/images/` | photos and drawings |
 | `legacy/` | older software, see above |
 | `LICENSES/` | licence texts |
+| `CHANGELOG.md`, `CITATION.cff` | versions; citation metadata (GitHub "Cite this repository", Zenodo) |
 
 ## Licences
 
@@ -158,4 +159,6 @@ these sources.
 
 A Zenodo DOI will be issued with the first release and added here. OSHWA
 certification is planned. Until then: "Kendel, C. (2026). hardwareScara:
-3D-printed two-motor SCARA arm for the classroom. Repository, version <tag>."
+3D-printed two-motor SCARA arm for the classroom. Version 1.0.0.
+https://github.com/ChKendel/hardwareScara" (machine-readable:
+[`CITATION.cff`](CITATION.cff)).
