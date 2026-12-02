@@ -87,7 +87,8 @@ mit dem unveränderten [FluidNC](https://github.com/bdring/FluidNC)). Es ist
 dasselbe Board wie im grösseren Arm MakerArm 7M; der Scara verwendet ein
 Board mit den Achsen **X** (Oberarm) und **Z** (Unterarm), Y bleibt frei.
 Bestellen des Boards, Flashen von FluidNC und die Motorkabel sind dort
-beschrieben: <https://github.com/ChKendel/hardware3Driver>.
+beschrieben: <https://github.com/ChKendel/hardware3Driver>, Release v1.0.0
+archiviert als DOI [10.5281/zenodo.24739404](https://doi.org/10.5281/zenodo.24739404).
 
 Die FluidNC-Konfiguration des Scara ist
 [`firmware/scara_xz.yaml`](firmware/scara_xz.yaml). FluidNC behandelt die
