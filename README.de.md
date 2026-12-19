@@ -139,7 +139,7 @@ Unterricht): [`doc/assembly.de.md`](doc/assembly.de.md).
 
 | Ordner | Inhalt |
 |---|---|
-| `mechanics/` | Fusion 360 (`.f3d` je Teil, `.f3z` Baugruppe), STL und 3MF der Druckteile, STEP für einige davon |
+| `mechanics/` | Fusion 360 (`.f3d` je Teil, `.f3z` Baugruppe), STL, 3MF und STEP der Druckteile |
 | `firmware/` | FluidNC-Konfiguration `scara_xz.yaml` |
 | `bom/` | Teileliste `bom.csv` |
 | `doc/images/` | Fotos und Zeichnungen |

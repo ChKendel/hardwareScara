@@ -135,7 +135,7 @@ Step-by-step guide (preparing the base, assembly in class):
 
 | Folder | Content |
 |---|---|
-| `mechanics/` | Fusion 360 (`.f3d` per part, `.f3z` assembly), STL and 3MF of the printed parts, STEP for some of them |
+| `mechanics/` | Fusion 360 (`.f3d` per part, `.f3z` assembly), STL, 3MF and STEP of the printed parts |
 | `firmware/` | FluidNC configuration `scara_xz.yaml` |
 | `bom/` | parts list `bom.csv` |
 | `doc/images/` | photos and drawings |
