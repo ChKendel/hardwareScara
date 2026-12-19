@@ -6,6 +6,9 @@ and documentation share one version number; the Git tag of a version is
 
 ## v1.1.0 – 2026-12-19
 
+Archived on Zenodo: DOI [10.5281/zenodo.25414115](https://doi.org/10.5281/zenodo.25414115)
+(all versions: [10.5281/zenodo.24749339](https://doi.org/10.5281/zenodo.24749339)).
+
 - Base (S01): source location `github.com/ChKendel/hardwareScara` debossed
   in the round outer wall (Arial bold, 0.6 mm deep), as CERN-OHL-W
   section 4.1 asks. Fusion source, STEP, STL and 3MF replaced by the

@@ -161,7 +161,7 @@ these sources.
 ## Citing
 
 Kendel, C. (2026). *hardwareScara: 3D-printed two-motor SCARA arm for the
-classroom* (v1.0.0) [Physical object]. Zenodo. <https://doi.org/10.5281/zenodo.24749340>
+classroom* (v1.1.0) [Physical object]. Zenodo. <https://doi.org/10.5281/zenodo.25414115>
 
 The DOI <https://doi.org/10.5281/zenodo.24749339> always resolves to the latest
 version. Machine-readable: [`CITATION.cff`](CITATION.cff) (GitHub "Cite this
