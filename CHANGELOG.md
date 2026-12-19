@@ -12,11 +12,12 @@ and documentation share one version number; the Git tag of a version is
   current design of the base, printed and in use: wider flange with lugs
   (footprint 124 × 125 mm instead of 100 × 126 mm), so the arm tips over
   less easily.
+- STEP added for the pulley (03) and the upper arm (04).
 
 Known limitations of this version:
 
-- STEP files are missing for the pulley, the upper arm and the forearm
-  screw (Fusion sources and STL/3MF are included).
+- STEP file is missing for the forearm screw (06); Fusion source and
+  STL/3MF are included.
 - Prices in the parts list are not filled in.
 
 ## v1.0.0 – 2026-12-02
