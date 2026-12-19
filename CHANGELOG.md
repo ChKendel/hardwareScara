@@ -4,6 +4,21 @@ All notable changes to this project are listed here, newest first. Hardware
 and documentation share one version number; the Git tag of a version is
 `v<version>`.
 
+## v1.1.0 – 2026-12-19
+
+- Base (S01): source location `github.com/ChKendel/hardwareScara` debossed
+  in the round outer wall (Arial bold, 0.6 mm deep), as CERN-OHL-W
+  section 4.1 asks. Fusion source, STEP, STL and 3MF replaced by the
+  current design of the base, printed and in use: wider flange with lugs
+  (footprint 124 × 125 mm instead of 100 × 126 mm), so the arm tips over
+  less easily.
+
+Known limitations of this version:
+
+- STEP files are missing for the pulley, the upper arm and the forearm
+  screw (Fusion sources and STL/3MF are included).
+- Prices in the parts list are not filled in.
+
 ## v1.0.0 – 2026-12-02
 
 First release, archived on Zenodo: DOI [10.5281/zenodo.24749340](https://doi.org/10.5281/zenodo.24749340)
